@@ -25,7 +25,7 @@
     <!-- Bespoke Aerospace & Telemetry Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/leaflet.css">
@@ -33,6 +33,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="stylesheet" href="styles.css?v=7.0">
+    <link rel="stylesheet" href="landing.css?v=1.0">
     <style id="initial-screen-style"></style>
     <script>
         // Synchronously resolve initial screen, auth state, and theme before browser first paint to prevent any flicker/jump
@@ -96,7 +97,31 @@
     <!-- OCULA PRESENTATION & LANDING PAGE (ENTRY GATE) -->
     <!-- ========================================================================= -->
     <div id="landing-page" class="landing-page">
-        <!-- Landing Navigation Bar -->
+        <!-- Subtle Desktop Cursor Ring -->
+        <div id="ocula-cursor-ring" class="ocula-cursor-ring" aria-hidden="true"></div>
+
+        <!-- Preloader Curtain -->
+        <div id="ocula-preloader" class="ocula-preloader" aria-hidden="true">
+            <div class="preloader-wordmark">OCULA</div>
+            <div class="preloader-sub">OMNISENSE • PLANETARY DIGITAL TWIN</div>
+            <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+        </div>
+
+        <!-- 1. Top Utility Announcement Strip -->
+        <div class="landing-announcement-bar">
+            <div class="announcement-inner">
+                <div class="announcement-left">
+                    <span class="announcement-dot"></span>
+                    <span>24/7 AUTONOMOUS TELEMETRY • ESP32 WEBSERIAL + SENTINEL-5P MESH</span>
+                </div>
+                <div class="announcement-right">
+                    <span>SUB-50MS EDGE ACTUATION</span>
+                    <span class="announcement-badge">BUILD v6.0 • SIH 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Sticky Frosted-Glass Navbar -->
         <header class="landing-header">
             <div class="landing-nav-container">
                 <a href="#hero-section" class="landing-brand">
@@ -113,13 +138,14 @@
 
                 <nav class="landing-nav-links">
                     <a href="#hero-section" class="landing-nav-link active">Overview</a>
-                    <a href="#section-twin" class="landing-nav-link">Planetary Twin</a>
+                    <a href="#section-twin" class="landing-nav-link">Capabilities</a>
                     <a href="#section-blind-spots" class="landing-nav-link">Blind-Spot AI</a>
                     <a href="#section-hardware" class="landing-nav-link">Hardware Mesh</a>
-                    <a href="#section-arch" class="landing-nav-link">Architecture</a>
+                    <a href="#section-arch" class="landing-nav-link">Deployment</a>
                 </nav>
 
                 <div class="landing-nav-actions">
+                    <span class="nav-mesh-pill"><i class="fas fa-circle"></i> MESH: ACTIVE</span>
                     <button class="landing-theme-toggle" onclick="AURA_APP.toggleTheme()" title="Toggle Dark/Light Mode">
                         <i class="fas fa-moon dark-icon"></i>
                         <i class="fas fa-sun light-icon"></i>
@@ -132,310 +158,427 @@
             </div>
         </header>
 
-        <!-- Landing Hero Section -->
-        <section class="landing-hero" id="hero-section">
-            <div class="landing-hero-bg-grid"></div>
-            <div class="landing-hero-glow"></div>
-
-            <div class="landing-container landing-hero-grid">
-                <!-- Left: Hero Headline & CTAs -->
-                <div class="landing-hero-content">
-                    <div class="landing-live-badge">
-                        <span class="landing-live-dot"></span>
-                        <span>OCULA DISASTER INTELLIGENCE</span>
+        <!-- 3. Editorial Hero Section with Interactive 3D WebGL Globe -->
+        <section class="ocula-hero" id="hero-section">
+            <div class="ocula-hero-grid-bg"></div>
+            <div class="ocula-hero-inner">
+                <div>
+                    <div class="hero-eyebrow">
+                        <span class="announcement-dot"></span>
+                        <span>LIVE PLANETARY DIGITAL TWIN • 7 HAZARD VECTORS</span>
                     </div>
 
-                    <h1 class="landing-hero-title">
-                        When disaster strikes,<br>
-                        know where to act <span class="highlight-amber">first.</span>
+                    <h1 class="hero-editorial-title">
+                        EARLY WARNING.
+                        <span class="hero-serif-accent">unblinkingly</span>
+                        AUTONOMOUS.
                     </h1>
 
-                    <p class="landing-hero-desc">
-                        OCULA transforms planetary satellite feeds, AI-driven blind-spot risk modeling, and physical ESP32 mesh sensors into prioritized response intelligence — helping commanders protect lives in real-time.
+                    <p class="hero-editorial-desc">
+                        OCULA transforms orbital satellite feeds, InSAR blind-spot AI, and physical ESP32 WebSerial mesh sensors into prioritized disaster intelligence — protecting communities before impact.
                     </p>
 
-                    <div class="landing-hero-cta-group">
-                        <button class="landing-btn-hero-primary" onclick="AURA_APP.openLoginModal()">
+                    <!-- Interactive Hazard Vector Selector Pills -->
+                    <div class="hero-vector-pills" role="group" aria-label="Select Hazard Vector">
+                        <button type="button" class="hero-vector-pill active" data-vector="all"><i class="fas fa-earth-asia"></i> ALL VECTORS</button>
+                        <button type="button" class="hero-vector-pill" data-vector="flood"><i class="fas fa-water"></i> FLOOD</button>
+                        <button type="button" class="hero-vector-pill" data-vector="wildfire"><i class="fas fa-fire"></i> WILDFIRE</button>
+                        <button type="button" class="hero-vector-pill" data-vector="landslide"><i class="fas fa-hill-rockslide"></i> LANDSLIDE</button>
+                        <button type="button" class="hero-vector-pill" data-vector="aqi"><i class="fas fa-smog"></i> AIR QUALITY</button>
+                    </div>
+
+                    <div class="hero-cta-row">
+                        <button type="button" class="btn-ocula-primary" onclick="AURA_APP.openLoginModal()">
                             <i class="fas fa-shield-halved"></i>
                             <span>Launch Control Panel</span>
                             <i class="fas fa-arrow-right"></i>
                         </button>
-                        <a href="#section-twin" class="landing-btn-hero-secondary">
-                            <i class="fas fa-play"></i>
-                            <span>See How It Works</span>
+                        <a href="#section-metamorphosis" class="btn-ocula-secondary">
+                            <i class="fas fa-wave-square"></i>
+                            <span>Explore Telemetry Pipeline</span>
                         </a>
                     </div>
 
-                    <!-- Trust / Specs Badge Row -->
-                    <div class="landing-hero-specs">
-                        <div class="spec-item">
-                            <i class="fas fa-bolt" style="color: #F59E0B;"></i>
-                            <span>24/7 LIVE</span>
+                    <div class="hero-trust-row">
+                        <div class="hero-trust-item">
+                            <span class="hero-trust-val">&lt; 50ms</span>
+                            <span class="hero-trust-lbl">ESP32 WEBSERIAL SYNC</span>
                         </div>
-                        <span class="spec-divider">•</span>
-                        <div class="spec-item">
-                            <i class="fas fa-microchip" style="color: #F59E0B;"></i>
-                            <span>ESP32 50ms SYNC</span>
+                        <div class="hero-trust-item">
+                            <span class="hero-trust-val">60+ Nodes</span>
+                            <span class="hero-trust-lbl">GLOBAL HOTSPOT MESH</span>
                         </div>
-                        <span class="spec-divider">•</span>
-                        <div class="spec-item">
-                            <i class="fas fa-shield-halved" style="color: #10B981;"></i>
-                            <span>OFFLINE GIS</span>
-                        </div>
-                        <span class="spec-divider">•</span>
-                        <div class="spec-item">
-                            <i class="fas fa-triangle-exclamation" style="color: #EF4444;"></i>
-                            <span>7 HAZARD VECTORS</span>
+                        <div class="hero-trust-item">
+                            <span class="hero-trust-val">100%</span>
+                            <span class="hero-trust-lbl">OFFLINE TACTICAL GIS</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Interactive Glassmorphism Telemetry Mockup -->
-                <div class="landing-hero-visual">
-                    <div class="hero-mockup-card">
-                        <div class="mockup-header">
-                            <div class="mockup-header-left">
-                                <span class="mockup-dot red"></span>
-                                <span class="mockup-dot yellow"></span>
-                                <span class="mockup-dot green"></span>
-                                <span class="mockup-title">RESPONSE_INTELLIGENCE // V6.0</span>
-                            </div>
-                            <span class="mockup-status-pill"><i class="fas fa-circle-dot"></i> Live Active</span>
+                <!-- Interactive 3D WebGL Earth Globe Stage -->
+                <div class="hero-globe-stage">
+                    <div class="globe-stage-topbar">
+                        <span>DRAG 3D DIGITAL TWIN IN WEBGL</span>
+                        <span class="globe-stage-badge" id="hero-globe-badge">7 Vectors • Nominal</span>
+                    </div>
+                    <div id="hero-globe-container" title="Drag to rotate 3D Earth"></div>
+                    <div class="globe-stage-hud">
+                        <div class="globe-hud-chip">
+                            <span class="globe-hud-chip-lbl" id="hero-hud-m1-lbl">Composite AQI</span>
+                            <span class="globe-hud-chip-val" id="hero-hud-m1-val">78 Moderate</span>
                         </div>
-
-                        <div class="mockup-body">
-                            <!-- Dramatic Imagery Visual with Detection Frame -->
-                            <div class="mockup-imagery-visual">
-                                <img src="assets/disaster-preview.jpg" alt="Disaster Response Aerial Telemetry">
-                                <div class="visual-detection-box">
-                                    <i class="fas fa-crosshairs"></i> PRIORITY 1 • CRITICAL INUNDATION
-                                </div>
-                                <div class="floating-response-intel">
-                                    <div class="intel-tag">Decision Support</div>
-                                    <div class="intel-title">Turning telemetry into decisions</div>
-                                    <div class="intel-steps">
-                                        <div class="intel-step"><strong>01</strong> Satellite & ESP32 stream</div>
-                                        <div class="intel-step"><strong>02</strong> AI Blind-spot risk triage</div>
-                                        <div class="intel-step"><strong>03</strong> Tactical alert dispatch</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Live Telemetry Readout Grid -->
-                            <div class="mockup-telemetry-grid">
-                                <div class="telemetry-pill-card">
-                                    <span class="telemetry-pill-label">Composite AQI</span>
-                                    <span class="telemetry-pill-val aqi-moderate">78 Moderate</span>
-                                </div>
-                                <div class="telemetry-pill-card">
-                                    <span class="telemetry-pill-label">Active Hazards</span>
-                                    <span class="telemetry-pill-val hazard-count">7 Vectors Monitored</span>
-                                </div>
-                                <div class="telemetry-pill-card">
-                                    <span class="telemetry-pill-label">Hardware Node</span>
-                                    <span class="telemetry-pill-val node-live"><i class="fas fa-plug"></i> ESP32 COM3 Synced</span>
-                                </div>
-                                <div class="telemetry-pill-card">
-                                    <span class="telemetry-pill-label">AI Risk Score</span>
-                                    <span class="telemetry-pill-val ai-score">94% Confidence</span>
-                                </div>
-                            </div>
-
-                            <!-- Serial Terminal Stream Line -->
-                            <div class="mockup-terminal-ticker">
-                                <span class="terminal-prompt">$</span>
-                                <span class="terminal-text">telemetry.stream(115200) → InSAR Deform: +0.82mm | PM2.5: 29.0µg | Flood Risk: Level 3</span>
-                            </div>
+                        <div class="globe-hud-chip">
+                            <span class="globe-hud-chip-lbl" id="hero-hud-m2-lbl">Active Mesh</span>
+                            <span class="globe-hud-chip-val" id="hero-hud-m2-val">ESP32 COM3 • 50ms</span>
                         </div>
+                    </div>
+                    <div style="margin-top:10px;font-family:var(--lp-font-mono);font-size:10.5px;color:#94A3B8;" id="hero-globe-caption">
+                        Full-spectrum orbital &amp; ground sensor fusion active across 60+ hotspots.
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Real-Time Metrics Strip -->
-        <section class="landing-metrics-strip">
-            <div class="landing-container metrics-grid">
-                <div class="metric-block">
-                    <span class="metric-number">50+</span>
-                    <span class="metric-label">Monitored Hazard Hotspots</span>
+        <!-- 4. Dual Kinetic Marquee Band -->
+        <div class="landing-marquee-band" aria-label="Live Telemetry Highlights">
+            <div class="marquee-row">
+                <div class="marquee-track">
+                    <span class="marquee-sans-item">SENTINEL-5P ORBITAL FEED</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">ESP32 115200 BAUD SYNC</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">INSAR GROUND DEFORMATION</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">SUB-50MS EDGE ACTUATION</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">7 MULTI-HAZARD VECTORS</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">OFFLINE TACTICAL GIS</span><span class="marquee-star">&#10022;</span>
                 </div>
-                <div class="metric-divider"></div>
-                <div class="metric-block">
-                    <span class="metric-number">&lt; 50ms</span>
-                    <span class="metric-label">Hardware Stream Latency</span>
+                <div class="marquee-track" aria-hidden="true">
+                    <span class="marquee-sans-item">SENTINEL-5P ORBITAL FEED</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">ESP32 115200 BAUD SYNC</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">INSAR GROUND DEFORMATION</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">SUB-50MS EDGE ACTUATION</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">7 MULTI-HAZARD VECTORS</span><span class="marquee-star">&#10022;</span>
+                    <span class="marquee-sans-item">OFFLINE TACTICAL GIS</span><span class="marquee-star">&#10022;</span>
                 </div>
-                <div class="metric-divider"></div>
-                <div class="metric-block">
-                    <span class="metric-number">7</span>
-                    <span class="metric-label">Multi-Hazard Vectors</span>
+            </div>
+            <div class="marquee-row marquee-reverse">
+                <div class="marquee-track">
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Wayanad Landslide Corridor</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Yamuna Flood Basin</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Delhi NCR AQI Grid</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Uttarakhand Seismic Belt</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Assam Brahmaputra Gauge</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item" onclick="AURA_APP.openLoginModal()">Western Ghats Slope Mesh</span><span class="marquee-star">&bull;</span>
                 </div>
-                <div class="metric-divider"></div>
-                <div class="metric-block">
-                    <span class="metric-number">100%</span>
-                    <span class="metric-label">Offline-Resilient Tactical GIS</span>
+                <div class="marquee-track" aria-hidden="true">
+                    <span class="marquee-serif-item">Wayanad Landslide Corridor</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item">Yamuna Flood Basin</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item">Delhi NCR AQI Grid</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item">Uttarakhand Seismic Belt</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item">Assam Brahmaputra Gauge</span><span class="marquee-star">&bull;</span>
+                    <span class="marquee-serif-item">Western Ghats Slope Mesh</span><span class="marquee-star">&bull;</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- 5. Manifesto Band 1: The OCULA Mandate -->
+        <section class="landing-manifesto-band manifesto-sapphire ocula-reveal">
+            <div class="manifesto-dots"></div>
+            <div class="manifesto-inner">
+                <span class="manifesto-pill">THE OCULA MANDATE</span>
+                <p class="manifesto-quote">
+                    No blind spots. No 13-hour administrative handoffs. <em>Pure real-time environmental intelligence</em> from orbital radar to edge sirens.
+                </p>
             </div>
         </section>
 
-        <!-- Core Features 6-Pillar Bento Grid -->
-        <section class="landing-features" id="section-twin">
-            <div class="landing-container">
-                <div class="section-header-center">
-                    <span class="section-badge"><i class="fas fa-layer-group"></i> PLATFORM CAPABILITIES</span>
-                    <h2 class="section-title">Engineered for Planetary Early Warning</h2>
-                    <p class="section-desc">Six interlocking intelligence layers protecting communities against environmental and geophysical hazards.</p>
+        <!-- 6. 4-Pillar Engineering Track -->
+        <section class="ocula-pillars-section ocula-reveal" id="section-twin">
+            <div class="ocula-section-head">
+                <span class="ocula-eyebrow-pill"><i class="fas fa-layer-group"></i> CORE ARCHITECTURE</span>
+                <h2 class="ocula-display-heading">Four interlocking layers of <span class="serif-em">early warning.</span></h2>
+                <p class="ocula-sub-copy">Built to eliminate dark zones across vulnerable corridors using physical microcontrollers, spatial AI, and resilient GIS.</p>
+            </div>
+
+            <div class="pillars-track-grid">
+                <div class="pillar-card" id="section-hardware">
+                    <div>
+                        <div class="pillar-num">01</div>
+                        <div class="pillar-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>ESP32 WebSerial Sync</h3>
+                        <p>Direct USB plug-and-play streaming of AQI, PM2.5, VOCs, CO2, temperature, and seismic shear at 115200 baud with zero cloud lock-in.</p>
+                    </div>
                 </div>
 
-                <div class="bento-grid">
-                    <!-- Feature 1: 3D Planetary Digital Twin (Wide Card) -->
-                    <div class="bento-card bento-wide">
-                        <div class="bento-icon-box" style="--c: #6366F1;">
-                            <i class="fas fa-earth-americas"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Interactive Digital Twin</span>
-                            <h3 class="bento-title">3D WebGL Planetary Earth</h3>
-                            <p class="bento-text">Real-time Three.js planetary sphere with atmospheric Rayleigh scattering, daytime terrain maps, cosmic starfields, and instant 2D/3D projection switching.</p>
-                        </div>
-                        <div class="bento-visual-preview">
-                            <div class="bento-mini-hud">
-                                <span><i class="fas fa-location-crosshairs"></i> Lat 28.61° N, Lng 77.20° E</span>
-                                <span class="badge-status-green">Optimal Orbit</span>
-                            </div>
-                        </div>
+                <div class="pillar-card" id="section-blind-spots">
+                    <div>
+                        <div class="pillar-num">02</div>
+                        <div class="pillar-icon" style="color:#F59E0B;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.12);"><i class="fas fa-eye-slash"></i></div>
+                        <h3>InSAR Blind-Spot AI</h3>
+                        <p>PyKrige 2D spatial interpolation and TinyML FFT shear analysis uncover unmonitored geotechnical hazards between physical stations.</p>
                     </div>
+                </div>
 
-                    <!-- Feature 2: AI Blind-Spot Forecasting -->
-                    <div class="bento-card" id="section-blind-spots">
-                        <div class="bento-icon-box" style="--c: #F59E0B;">
-                            <i class="fas fa-eye-slash"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Predictive Risk Modeling</span>
-                            <h3 class="bento-title">AI Blind-Spot Radar</h3>
-                            <p class="bento-text">Detects unmonitored geotechnical zones using InSAR ground deformation radar, soil slope saturation indexes, and subterranean stress telemetry.</p>
-                        </div>
+                <div class="pillar-card">
+                    <div>
+                        <div class="pillar-num">03</div>
+                        <div class="pillar-icon" style="color:#6366F1;border-color:rgba(99,102,241,0.35);background:rgba(99,102,241,0.12);"><i class="fas fa-earth-americas"></i></div>
+                        <h3>3D Planetary Twin</h3>
+                        <p>Photorealistic Three.js Earth model with Rayleigh atmospheric scattering, satellite pass trajectories, and instant 2D/3D projection switching.</p>
                     </div>
+                </div>
 
-                    <!-- Feature 3: Physical ESP32 Sensor Streaming -->
-                    <div class="bento-card" id="section-hardware">
-                        <div class="bento-icon-box" style="--c: #10B981;">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Edge Hardware Mesh</span>
-                            <h3 class="bento-title">ESP32 WebSerial Sync</h3>
-                            <p class="bento-text">Direct physical microcontroller sensor integration streaming AQI, PM2.5, CO₂/Gas, VOC, temperature, and humidity at 115200 baud with zero third-party cloud lock-in.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 4: Multi-Hazard Threat Spectrum -->
-                    <div class="bento-card">
-                        <div class="bento-icon-box" style="--c: #EF4444;">
-                            <i class="fas fa-triangle-exclamation"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Disaster Alert Matrix</span>
-                            <h3 class="bento-title">Standard Threat Spectrum</h3>
-                            <p class="bento-text">Unified early warning scale across 7 catastrophe vectors: Floods, Wildfires, Landslides, Particulate Pollution, Extreme Heat, Heatwaves, and Earthquakes.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 5: Rapid Emergency Dispatch -->
-                    <div class="bento-card">
-                        <div class="bento-icon-box" style="--c: #EC4899;">
-                            <i class="fas fa-truck-medical"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Response Coordination</span>
-                            <h3 class="bento-title">One-Click Incident Dispatch</h3>
-                            <p class="bento-text">Trigger rapid disaster alerts via automated multi-channel cellular SMS text broadcasts, instant siren activation, and evacuation perimeter calculations.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 6: AI Preparedness Assistant -->
-                    <div class="bento-card bento-wide">
-                        <div class="bento-icon-box" style="--c: #8B5CF6;">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                        </div>
-                        <div class="bento-content">
-                            <span class="bento-tag">Neural Conversational Copilot</span>
-                            <h3 class="bento-title">Disaster Preparedness Assistant</h3>
-                            <p class="bento-text">Natural language AI copilot providing localized survival strategies, emergency checklists, and live hazard assessments tailored to real-time coordinates.</p>
-                        </div>
-                        <div class="bento-visual-preview">
-                            <div class="bento-assistant-preview">
-                                <div class="assistant-chat-bubble"><i class="fas fa-robot"></i> "Active flood warning in Yamuna basin. Evacuate low-lying riverbanks immediately."</div>
-                            </div>
-                        </div>
+                <div class="pillar-card">
+                    <div>
+                        <div class="pillar-num">04</div>
+                        <div class="pillar-icon" style="color:#30D158;border-color:rgba(48,209,88,0.35);background:rgba(48,209,88,0.12);"><i class="fas fa-map-location-dot"></i></div>
+                        <h3>Offline Tactical GIS</h3>
+                        <p>High-contrast Leaflet multi-hazard mapping with offline tactical grid fallback, emergency dispatch perimeters, and SHA-256 audit provenance.</p>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- System Architecture Flow -->
-        <section class="landing-architecture" id="section-arch">
-            <div class="landing-container">
-                <div class="section-header-center">
-                    <span class="section-badge"><i class="fas fa-diagram-project"></i> HOW OCULA WORKS</span>
-                    <h2 class="section-title">From Ingestion to Response Intelligence.</h2>
-                    <p class="section-desc">Four unified pipelines transforming physical edge microcontrollers and orbital satellites into actionable disaster defense.</p>
-                </div>
-
-                <div class="architecture-steps-grid">
-                    <div class="arch-step-card">
-                        <div class="step-badge">01</div>
-                        <div class="step-icon"><i class="fas fa-satellite-dish"></i></div>
-                        <h4>Sensor & Orbit Ingestion</h4>
-                        <p>Physical ESP32 microcontrollers and Sentinel-5P / MODIS satellite passes stream continuous atmospheric readings.</p>
-                    </div>
-
-                    <div class="arch-step-card">
-                        <div class="step-badge">02</div>
-                        <div class="step-icon"><i class="fas fa-network-wired"></i></div>
-                        <h4>Edge Fusion & Validation</h4>
-                        <p>WebSerial and local telemetry pipelines sanitize data packets with CRC checksums and outlier noise filters.</p>
-                    </div>
-
-                    <div class="arch-step-card">
-                        <div class="step-badge">03</div>
-                        <div class="step-icon"><i class="fas fa-brain"></i></div>
-                        <h4>AI Blind-Spot Risk Engine</h4>
-                        <p>Neural inference calculates slope saturation, heat indices, and predicts unmonitored geotechnical hotspots.</p>
-                    </div>
-
-                    <div class="arch-step-card">
-                        <div class="step-badge">04</div>
-                        <div class="step-icon"><i class="fas fa-tower-broadcast"></i></div>
-                        <h4>Tactical Alert Dispatch</h4>
-                        <p>Interactive 3D digital twin visualization, emergency automated broadcasts, and instant civilian advisories.</p>
-                    </div>
-                </div>
+            <div class="pillar-dispatch-strip">
+                <span><i class="fas fa-satellite-dish" style="color:#00F0FF;margin-right:6px;"></i> SUB-50MS EDGE-TO-CLOUD TELEMETRY DISPATCH</span>
+                <span>CHIRPSTACK LORAWAN &bull; MOSQUITTO MQTT &bull; WEBSERIAL USB</span>
             </div>
         </section>
 
-        <!-- Call to Action Banner -->
-        <section class="landing-cta-section">
-            <div class="landing-container">
-                <div class="landing-cta-box">
-                    <div class="cta-content">
-                        <h2>See the danger. Know where to act <span class="highlight-amber">first.</span></h2>
-                        <p>Deploy planetary multi-hazard intelligence, live satellite feeds, and ESP32 edge telemetry in one unified control panel.</p>
+        <!-- 7. Interactive Telemetry Metamorphosis Section -->
+        <section class="ocula-metamorphosis-section ocula-reveal" id="section-metamorphosis">
+            <div class="metamorphosis-grid">
+                <div class="metamorphosis-stage-card">
+                    <div class="meta-stage-head">
+                        <span>LIVE TELEMETRY PIPELINE • CLICK STEPS TO SCRUB</span>
+                        <span class="meta-fill-badge" id="meta-fill-badge">STAGE 01 // 25% INGESTED</span>
                     </div>
-                    <div class="cta-actions">
-                        <button class="landing-btn-hero-primary" onclick="AURA_APP.openLoginModal()">
-                            <i class="fas fa-shield-halved"></i>
-                            <span>Enter Control Panel</span>
-                            <i class="fas fa-arrow-right"></i>
+                    <canvas id="meta-pipeline-canvas"></canvas>
+                    <div class="meta-live-caption" id="meta-live-caption">
+                        ESP32 SPI DMA (ADXL345, MQ-135, DHT11) + Sentinel-5P orbital pass locked.
+                    </div>
+                </div>
+
+                <div class="meta-controller">
+                    <div>
+                        <span class="ocula-eyebrow-pill"><i class="fas fa-diagram-project"></i> SIGNAL METAMORPHOSIS</span>
+                        <h2 class="ocula-display-heading" style="font-size:clamp(1.8rem,3.2vw,2.6rem);">From raw sensor pulse to <span class="serif-em">life-saving alert.</span></h2>
+                    </div>
+
+                    <div class="meta-progress-wrap">
+                        <div class="meta-progress-label">
+                            <span>PIPELINE METAMORPHOSIS</span>
+                            <span id="meta-pct-text">25% COMPLETE</span>
+                        </div>
+                        <div class="meta-progress-track">
+                            <div class="meta-progress-fill" id="meta-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="meta-steps-list">
+                        <button type="button" class="meta-step-btn active">
+                            <span>STEP 01</span>
+                            <strong>Sensor &amp; Orbit Ingestion</strong>
+                        </button>
+                        <button type="button" class="meta-step-btn">
+                            <span>STEP 02</span>
+                            <strong>CRC Edge Validation</strong>
+                        </button>
+                        <button type="button" class="meta-step-btn">
+                            <span>STEP 03</span>
+                            <strong>AI Blind-Spot Triage</strong>
+                        </button>
+                        <button type="button" class="meta-step-btn">
+                            <span>STEP 04</span>
+                            <strong>Tactical Siren Dispatch</strong>
                         </button>
                     </div>
+
+                    <div class="meta-metrics-row">
+                        <div class="meta-metric-mini">
+                            <span id="meta-m1-lbl">Baud Rate</span>
+                            <strong id="meta-m1-val">115,200 bps</strong>
+                        </div>
+                        <div class="meta-metric-mini">
+                            <span id="meta-m2-lbl">Sensors</span>
+                            <strong id="meta-m2-val">5 Channels</strong>
+                        </div>
+                        <div class="meta-metric-mini">
+                            <span id="meta-m3-lbl">Sampling</span>
+                            <strong id="meta-m3-val">20 Hz Edge</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-nav-arrows">
+                        <button type="button" class="meta-arrow-btn" id="meta-prev-btn">&larr; PREV</button>
+                        <button type="button" class="meta-arrow-btn" id="meta-next-btn">NEXT &rarr;</button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Landing Footer -->
+        <!-- 8. Manifesto Band 2: Edge Resilience -->
+        <section class="landing-manifesto-band manifesto-amber ocula-reveal">
+            <div class="manifesto-dots"></div>
+            <div class="manifesto-inner">
+                <span class="manifesto-pill">RESILIENCE AT THE EDGE</span>
+                <p class="manifesto-quote">
+                    When cellular towers fail in the storm, <em>local LoRa meshes and offline GIS</em> keep valley settlements warned in under 1.2 seconds.
+                </p>
+            </div>
+        </section>
+
+        <!-- 9. The Multi-Hazard Matrix Catalog (Runway & Grid + Specs Modal) -->
+        <section class="ocula-matrix-section ocula-reveal" id="section-matrix">
+            <div class="matrix-watermark" aria-hidden="true">OCULA MATRIX</div>
+            <div class="matrix-container">
+                <div class="ocula-section-head" style="margin-bottom:32px;">
+                    <span class="ocula-eyebrow-pill"><i class="fas fa-triangle-exclamation"></i> THREAT SPECTRUM</span>
+                    <h2 class="ocula-display-heading">THE MULTI-HAZARD <span class="serif-em">MATRIX.</span></h2>
+                    <p class="ocula-sub-copy">Inspect every monitored environmental &amp; geophysical threat vector, sensor threshold, and edge response spec.</p>
+                </div>
+
+                <div class="matrix-controls-bar">
+                    <div class="matrix-search-wrap">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input type="text" id="matrix-search-input" class="matrix-search-input" placeholder="Search hazard, sensor (ADXL345, MQ-135, InSAR)...">
+                    </div>
+                    <div class="matrix-view-actions">
+                        <div class="matrix-toggle-group">
+                            <button type="button" class="matrix-view-btn active" data-view="runway">RUNWAY</button>
+                            <button type="button" class="matrix-view-btn" data-view="grid">GRID</button>
+                        </div>
+                        <div class="matrix-scroll-arrows" id="matrix-scroll-arrows">
+                            <button type="button" class="matrix-arrow-circle" id="matrix-scroll-left" aria-label="Scroll left"><i class="fas fa-arrow-left"></i></button>
+                            <button type="button" class="matrix-arrow-circle" id="matrix-scroll-right" aria-label="Scroll right"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="matrix-filter-pills">
+                    <button type="button" class="matrix-filter-pill active" data-cat="all">All Vectors</button>
+                    <button type="button" class="matrix-filter-pill" data-cat="geophysical">Geophysical &amp; AI</button>
+                    <button type="button" class="matrix-filter-pill" data-cat="atmospheric">Atmospheric &amp; Thermal</button>
+                    <button type="button" class="matrix-filter-pill" data-cat="hydrological">Hydrological</button>
+                </div>
+
+                <div class="matrix-cards-track" id="matrix-cards-track"></div>
+            </div>
+        </section>
+
+        <!-- Hazard Spec Detail Modal -->
+        <div id="hazard-spec-modal" class="hazard-spec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-hazard-title">
+            <div class="hazard-modal-backdrop" onclick="OCULA_LANDING.closeHazardModal()"></div>
+            <div class="hazard-modal-card">
+                <button type="button" class="hazard-modal-close" onclick="OCULA_LANDING.closeHazardModal()" aria-label="Close specs modal">&times;</button>
+                <div>
+                    <span class="ocula-eyebrow-pill" id="modal-hazard-cat">GEOPHYSICAL</span>
+                    <h3 id="modal-hazard-title" style="font-family:var(--lp-font-display);font-size:24px;margin-bottom:10px;">02 — Landslide Shear</h3>
+                    <p id="modal-hazard-desc" style="font-size:13.5px;line-height:1.6;color:#94A3B8;margin-bottom:18px;"></p>
+                    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;">
+                        <div style="font-family:var(--lp-font-mono);font-size:10px;color:#94A3B8;margin-bottom:4px;">PRIMARY HARDWARE / FEED</div>
+                        <div id="modal-hazard-sensor" style="font-size:13.5px;font-weight:700;color:#00F0FF;margin-bottom:10px;"></div>
+                        <div style="font-family:var(--lp-font-mono);font-size:10px;color:#94A3B8;margin-bottom:4px;">ACTUATION THRESHOLD</div>
+                        <div id="modal-hazard-threshold" style="font-size:13px;color:#FBBF24;"></div>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                        <div style="font-family:var(--lp-font-mono);font-size:11px;color:#94A3B8;letter-spacing:0.08em;margin-bottom:14px;">TELEMETRY PERFORMANCE PROFILE</div>
+                        <div class="spec-bar-row">
+                            <div class="spec-bar-head"><span>Detection Sensitivity</span><span id="modal-val-sens">95%</span></div>
+                            <div class="spec-bar-track"><div class="spec-bar-fill" id="modal-bar-sens" style="width:95%;"></div></div>
+                        </div>
+                        <div class="spec-bar-row">
+                            <div class="spec-bar-head"><span>Edge Actuation Speed</span><span id="modal-val-lat">98%</span></div>
+                            <div class="spec-bar-track"><div class="spec-bar-fill" id="modal-bar-lat" style="width:98%;"></div></div>
+                        </div>
+                        <div class="spec-bar-row">
+                            <div class="spec-bar-head"><span>Spatial Coverage</span><span id="modal-val-cov">88%</span></div>
+                            <div class="spec-bar-track"><div class="spec-bar-fill" id="modal-bar-cov" style="width:88%;"></div></div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-ocula-primary" style="width:100%;justify-content:center;margin-top:18px;" onclick="OCULA_LANDING.closeHazardModal(); AURA_APP.openLoginModal();">
+                        <span>Open Live Control Panel</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Deployment Scale Plans -->
+        <section class="ocula-plans-section ocula-reveal" id="section-arch">
+            <div class="plans-tray">
+                <div style="text-align:center;max-width:700px;margin:0 auto;">
+                    <span class="ocula-eyebrow-pill"><i class="fas fa-network-wired"></i> SCALABLE ECONOMICS</span>
+                    <h2 class="ocula-display-heading" style="color:#F8FAFC;">Choose your <span class="serif-em">deployment scale.</span></h2>
+                    <p style="color:#94A3B8;font-size:15px;">A single legacy fixed station (₹1.75 Cr) funds 291 OcuLA clusters &amp; 4,360+ distributed sensing nodes.</p>
+                    <div class="plans-switcher">
+                        <button type="button" class="plan-switch-btn active" data-scale="community">COMMUNITY NODE</button>
+                        <button type="button" class="plan-switch-btn" data-scale="district">DISTRICT MESH</button>
+                        <button type="button" class="plan-switch-btn" data-scale="statewide">STATEWIDE GRID</button>
+                    </div>
+                </div>
+                <div class="plans-cards-grid" id="plans-cards-grid"></div>
+            </div>
+        </section>
+
+        <!-- 11. FAQ Accordion -->
+        <section class="ocula-faq-section ocula-reveal" id="section-faq">
+            <div class="faq-container">
+                <div style="text-align:center;">
+                    <span class="ocula-eyebrow-pill"><i class="fas fa-circle-question"></i> TECHNICAL FAQ</span>
+                    <h2 class="ocula-display-heading">Got questions? <span class="serif-em">We have answers.</span></h2>
+                    <div class="matrix-filter-pills" style="justify-content:center;margin-top:18px;margin-bottom:0;">
+                        <button type="button" class="matrix-filter-pill faq-filter-pill active" data-faq-cat="all">All</button>
+                        <button type="button" class="matrix-filter-pill faq-filter-pill" data-faq-cat="hardware">Hardware</button>
+                        <button type="button" class="matrix-filter-pill faq-filter-pill" data-faq-cat="telemetry">Telemetry</button>
+                        <button type="button" class="matrix-filter-pill faq-filter-pill" data-faq-cat="security">Security</button>
+                    </div>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item is-open" data-faq-cat="hardware">
+                        <button type="button" class="faq-trigger">
+                            <span>How does physical Arduino / ESP32 USB streaming work in the browser?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            OCULA uses the native Chromium WebSerial API over HTTPS. Plug in any ESP32 or Arduino Uno R4 via USB, sign in to the Control Panel, and click Connect Sensor to stream live JSON, CSV, or key-value telemetry at 115200 baud with zero drivers.
+                        </div>
+                    </div>
+                    <div class="faq-item" data-faq-cat="telemetry">
+                        <button type="button" class="faq-trigger">
+                            <span>What happens when cellular or internet backhaul goes down?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Child nodes communicate over long-range LoRaWAN (5–10 km) to local Raspberry Pi parent gateways and trigger onboard 85–100 dB piezo sirens autonomously in under 1.2 seconds. The web GIS also switches seamlessly to an offline tactical grid fallback.
+                        </div>
+                    </div>
+                    <div class="faq-item" data-faq-cat="security">
+                        <button type="button" class="faq-trigger">
+                            <span>How are admin sessions and telemetry audit logs secured?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Administrative access uses client-side SHA-256 verification via Web Crypto, paired with the OCULA Audit Hub for real-time GeoIP session tracking, remote killswitch actuation, and tamper-evident event provenance.
+                        </div>
+                    </div>
+                    <div class="faq-item" data-faq-cat="hardware">
+                        <button type="button" class="faq-trigger">
+                            <span>What is the bill of materials for a full 16-node catchment cluster?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            A complete cluster (1 Raspberry Pi 3B+ SX1276 parent gateway + 15 solar-powered ESP32 child nodes with ADXL345, MQ-135, DHT11, flame IR, water-level probes, and sirens) costs ₹60,000 — 4,375× cheaper per sensing point than legacy stations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Dark Editorial Footer with Giant Watermark -->
         <footer class="landing-footer">
-            <div class="landing-container landing-footer-grid">
+            <div class="footer-giant-watermark" aria-hidden="true">OCULA</div>
+            <div class="landing-container landing-footer-grid" style="position:relative;z-index:2;">
                 <div class="footer-brand-col">
                     <div class="landing-brand">
                         <img src="assets/logo.svg" alt="OCULA Logo" class="landing-brand-logo" onerror="this.onerror=null;this.src='assets/logo.png';">
@@ -444,23 +587,23 @@
                             <span class="landing-brand-tag">OMNISENSE</span>
                         </div>
                     </div>
-                    <p class="footer-mission-text">Advanced Multi-Hazard Early Warning & Planetary Intelligence Digital Twin.</p>
+                    <p class="footer-mission-text">Autonomous Multi-Hazard Early Warning &amp; Planetary Intelligence Digital Twin.</p>
                     <span class="footer-security-note"><i class="fas fa-lock"></i> Protected by OCULA Security Matrix</span>
                 </div>
 
                 <div class="footer-links-col">
                     <h4>Platform</h4>
                     <a href="#hero-section">Overview</a>
-                    <a href="#section-twin">Planetary Twin</a>
-                    <a href="#section-blind-spots">Blind-Spot AI</a>
-                    <a href="#section-hardware">Hardware Mesh</a>
+                    <a href="#section-twin">Capabilities</a>
+                    <a href="#section-metamorphosis">Telemetry Pipeline</a>
+                    <a href="#section-matrix">Hazard Matrix</a>
                 </div>
 
                 <div class="footer-links-col">
                     <h4>Disaster Vectors</h4>
-                    <span>Floods & Storms</span>
-                    <span>Wildfire Telemetry</span>
-                    <span>Landslide Slopes</span>
+                    <span>Floods &amp; Basins</span>
+                    <span>Wildfire Thermal IR</span>
+                    <span>Landslide Shear</span>
                     <span>Air Quality Index</span>
                 </div>
 
@@ -472,7 +615,7 @@
                 </div>
             </div>
 
-            <div class="landing-container footer-bottom-row">
+            <div class="landing-container footer-bottom-row" style="position:relative;z-index:2;">
                 <span>&copy; 2026 OCULA — Omnisense, Localized Alerts. All rights reserved.</span>
                 <span>Working Prototype for SIH 2026 / The Code Alchemists</span>
             </div>
@@ -1810,6 +1953,7 @@
     <script src="globe.js?v=5.2"></script>
     <script src="assistant.js?v=5.0"></script>
     <script src="app.js?v=7.7"></script>
+    <script src="landing.js?v=1.0"></script>
 </body>
 </html>
 
