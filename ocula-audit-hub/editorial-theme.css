@@ -5,11 +5,12 @@
 
 /* 1. Master Login Screen (#master-auth-overlay) */
 .master-auth-overlay {
-    background:
-        radial-gradient(circle at 50% 25%, rgba(41, 151, 255, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-        #05070C !important;
+    background-color: #05070C !important;
+    background-image:
+        radial-gradient(circle at 50% 25%, rgba(41, 151, 255, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.1) 0%, transparent 45%) !important;
     position: fixed;
+    z-index: 9999 !important;
     overflow: hidden;
 }
 
@@ -32,8 +33,8 @@
 .master-auth-card {
     position: relative;
     z-index: 2;
-    background: linear-gradient(165deg, rgba(13, 20, 36, 0.96) 0%, rgba(5, 8, 15, 0.98) 100%) !important;
-    border: 1px solid rgba(41, 151, 255, 0.36) !important;
+    background: linear-gradient(165deg, rgba(13, 20, 36, 0.97) 0%, rgba(5, 8, 15, 0.99) 100%) !important;
+    border: 1px solid rgba(41, 151, 255, 0.4) !important;
     border-radius: 26px !important;
     box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     overflow: hidden;
@@ -133,59 +134,301 @@
     border-radius: 999px;
 }
 
-/* 2. Audit Hub Admin Dashboard (#audit-app) */
+/* 2. Audit Hub Admin Dashboard (#audit-app) — Editorial + Kinetic Transformation */
 #audit-app {
     background:
-        radial-gradient(circle at 82% 8%, rgba(41, 151, 255, 0.09), transparent 45%),
+        radial-gradient(circle at 82% 8%, rgba(41, 151, 255, 0.11), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.06), transparent 40%),
         #05070C;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+body.light-theme #audit-app,
+html.light-theme #audit-app {
+    background:
+        radial-gradient(circle at 82% 8%, rgba(0, 113, 227, 0.06), transparent 45%),
+        #F4F7FB;
+}
+
 #audit-app .sidebar {
-    background: rgba(9, 13, 24, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(8, 12, 22, 0.94);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(41, 151, 255, 0.16);
+}
+
+body.light-theme #audit-app .sidebar,
+html.light-theme #audit-app .sidebar {
+    background: rgba(255, 255, 255, 0.94);
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 #audit-app .brand-name {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
 }
 
 #audit-app .brand-tagline,
 #audit-app .nav-category {
     font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
 }
 
 #audit-app .nav-item {
-    border-radius: 12px;
+    border-radius: 999px;
     font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
 }
 
 #audit-app .nav-item.active {
-    background: rgba(0, 240, 255, 0.12);
-    border: 1px solid rgba(0, 240, 255, 0.35);
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(41, 151, 255, 0.1));
+    border: 1px solid rgba(0, 240, 255, 0.42);
+    box-shadow: 0 4px 18px rgba(0, 240, 255, 0.12);
 }
 
-#audit-app .topbar {
-    background: rgba(7, 10, 19, 0.82);
+/* Top Security Announcement Strip */
+.audit-announcement-strip {
+    background: #020306;
+    border-bottom: 1px solid rgba(41, 151, 255, 0.22);
+    color: #E2E8F0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    padding: 7px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.audit-announcement-strip .strip-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #30D158;
+    box-shadow: 0 0 8px #30D158;
+    margin-right: 8px;
+}
+
+.audit-announcement-strip .strip-badge {
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #FBBF24;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+#audit-app .top-header {
+    background: rgba(7, 10, 19, 0.85);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-#audit-app .kpi-card,
+body.light-theme #audit-app .top-header,
+html.light-theme #audit-app .top-header {
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+#audit-app .page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+#audit-app .live-pulse-badge,
+#audit-app .header-clock-pill,
+#audit-app .btn-header-action {
+    border-radius: 999px !important;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Editorial Audit Banner */
+.audit-editorial-banner {
+    position: relative;
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.18), transparent 50%),
+        linear-gradient(135deg, #07142B 0%, #0C234B 55%, #071124 100%);
+    border: 1px solid rgba(41, 151, 255, 0.35);
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.audit-editorial-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.audit-banner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 240, 255, 0.14);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    color: #00F0FF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+.audit-banner-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #F8FAFC !important;
+    margin: 0;
+}
+
+.audit-banner-title em {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(90deg, #00F0FF 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.audit-banner-watermark {
+    position: relative;
+    z-index: 2;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.09);
+    white-space: nowrap;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .audit-banner-watermark { display: none; }
+}
+
+/* Kinetic Marquee Bar */
+.audit-marquee-bar {
+    border-radius: 999px;
+    border: 1px solid rgba(41, 151, 255, 0.22);
+    background: rgba(11, 16, 27, 0.85);
+    overflow: hidden;
+    margin-bottom: 18px;
+    padding: 8px 0;
+}
+
+.audit-marquee-row {
+    display: flex;
+    width: max-content;
+    animation: auditMarquee 30s linear infinite;
+}
+
+.audit-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-right: 24px;
+    white-space: nowrap;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #94A3B8;
+}
+
+.audit-marquee-star {
+    color: #F59E0B;
+}
+
+@keyframes auditMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Numbered KPI Cards (01 - 05) */
+#audit-app .kpi-card {
+    position: relative;
+    border-radius: 22px !important;
+    border: 1px solid rgba(41, 151, 255, 0.22) !important;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+}
+
+#audit-app .kpi-card:hover {
+    transform: translateY(-4px);
+    border-color: #00F0FF !important;
+    box-shadow: 0 14px 32px rgba(0, 240, 255, 0.12);
+}
+
+#audit-app .kpi-card .kpi-lbl {
+    padding-right: 46px;
+}
+
+#audit-app .kpi-card::after {
+    position: absolute;
+    bottom: 10px;
+    right: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: rgba(245, 158, 11, 0.3);
+    pointer-events: none;
+}
+
+body.light-theme #audit-app .kpi-card::after,
+html.light-theme #audit-app .kpi-card::after {
+    color: rgba(217, 119, 6, 0.48);
+}
+
+#audit-app .kpi-card:nth-child(1)::after { content: '01'; }
+#audit-app .kpi-card:nth-child(2)::after { content: '02'; }
+#audit-app .kpi-card:nth-child(3)::after { content: '03'; }
+#audit-app .kpi-card:nth-child(4)::after { content: '04'; }
+#audit-app .kpi-card:nth-child(5)::after { content: '05'; }
+
 #audit-app .audit-card,
 #audit-app .panel {
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
     transition: border-color 0.22s ease;
 }
 
-#audit-app .kpi-card:hover,
 #audit-app .audit-card:hover {
-    border-color: rgba(0, 240, 255, 0.32);
+    border-color: rgba(0, 240, 255, 0.35);
+}
+
+body.light-theme #audit-app .kpi-card,
+html.light-theme #audit-app .kpi-card,
+body.light-theme #audit-app .audit-card,
+html.light-theme #audit-app .audit-card,
+body.light-theme #audit-app .panel,
+html.light-theme #audit-app .panel,
+body.light-theme .audit-marquee-bar,
+html.light-theme .audit-marquee-bar {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
