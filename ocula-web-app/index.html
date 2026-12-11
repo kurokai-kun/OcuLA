@@ -34,6 +34,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="stylesheet" href="styles.css?v=7.0">
     <link rel="stylesheet" href="landing.css?v=1.0">
+    <link rel="stylesheet" href="admin-theme.css?v=1.0">
     <style id="initial-screen-style"></style>
     <script>
         // Synchronously resolve initial screen, auth state, and theme before browser first paint to prevent any flicker/jump
@@ -638,8 +639,8 @@
             </div>
 
             <div class="admin-auth-header-text">
-                <h3>Admin Authorization</h3>
-                <p>Restricted access • Enter administrator password to initialize multi-hazard satellite & mesh telemetry.</p>
+                <h3>Admin <em>Authorization</em></h3>
+                <p>Restricted access • Enter administrator password to initialize multi-hazard satellite &amp; mesh telemetry.</p>
             </div>
 
             <form id="admin-login-form" class="admin-auth-form" onsubmit="AURA_APP.handleAdminLogin(event)">
@@ -657,9 +658,6 @@
                         <button type="button" class="admin-toggle-pass-btn" onclick="AURA_APP.toggleAdminPasswordVisibility()" title="Toggle visibility">
                             <i class="fas fa-eye" id="admin-pass-eye-icon"></i>
                         </button>
-                    </div>
-                    <div class="admin-input-hint">
-                        <i class="fas fa-lightbulb"></i> Hint: Password — <strong>SIH2026</strong>
                     </div>
                 </div>
 

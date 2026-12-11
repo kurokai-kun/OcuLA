@@ -1,0 +1,191 @@
+/* =========================================================================
+   OCULA Audit Hub — Editorial & Kinetic Theme Layer
+   Matches OCULA Web App Design System (Obsidian + Electric Cyan + Fraunces)
+   ========================================================================= */
+
+/* 1. Master Login Screen (#master-auth-overlay) */
+.master-auth-overlay {
+    background:
+        radial-gradient(circle at 50% 25%, rgba(41, 151, 255, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        #05070C !important;
+    position: fixed;
+    overflow: hidden;
+}
+
+.master-auth-overlay::before {
+    content: 'OCULA AUDIT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(5rem, 16vw, 13rem);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.024);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+.master-auth-card {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(165deg, rgba(13, 20, 36, 0.96) 0%, rgba(5, 8, 15, 0.98) 100%) !important;
+    border: 1px solid rgba(41, 151, 255, 0.36) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden;
+}
+
+.master-auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00F0FF 0%, #2997FF 50%, #F59E0B 100%);
+}
+
+.master-auth-badge {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 10px !important;
+    letter-spacing: 0.12em !important;
+    background: rgba(0, 240, 255, 0.12) !important;
+    border: 1px solid rgba(0, 240, 255, 0.32) !important;
+    color: #00F0FF !important;
+    border-radius: 999px !important;
+}
+
+.master-auth-title {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: #F8FAFC !important;
+}
+
+.master-auth-title em {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(90deg, #00F0FF 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.master-auth-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: #94A3B8 !important;
+}
+
+.master-input-label {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 11px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+    color: #94A3B8 !important;
+}
+
+.master-pass-field {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 14px !important;
+    color: #F8FAFC !important;
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+.master-pass-field:focus {
+    border-color: #00F0FF !important;
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14) !important;
+}
+
+.master-unlock-btn {
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+    color: #090D16 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14.5px !important;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.master-unlock-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(245, 158, 11, 0.5) !important;
+}
+
+.master-auth-hint {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 11px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+    margin-top: 18px !important;
+}
+
+.master-auth-hint code {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FBBF24;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+/* 2. Audit Hub Admin Dashboard (#audit-app) */
+#audit-app {
+    background:
+        radial-gradient(circle at 82% 8%, rgba(41, 151, 255, 0.09), transparent 45%),
+        #05070C;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#audit-app .sidebar {
+    background: rgba(9, 13, 24, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#audit-app .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+#audit-app .brand-tagline,
+#audit-app .nav-category {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+}
+
+#audit-app .nav-item {
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+#audit-app .nav-item.active {
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+#audit-app .topbar {
+    background: rgba(7, 10, 19, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#audit-app .kpi-card,
+#audit-app .audit-card,
+#audit-app .panel {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.22s ease;
+}
+
+#audit-app .kpi-card:hover,
+#audit-app .audit-card:hover {
+    border-color: rgba(0, 240, 255, 0.32);
+}
