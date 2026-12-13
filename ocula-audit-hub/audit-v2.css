@@ -87,3 +87,73 @@
 #audit-app .screen-view.active {
     animation: auditV2FadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Clean White / Light Mode Overrides for Audit Hub V2 */
+html.light-theme #audit-app,
+body.light-theme #audit-app,
+body.theme-cleanroom #audit-app {
+    background:
+        radial-gradient(circle at 16% 12%, rgba(0, 113, 227, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.07) 0%, transparent 42%),
+        #EEF3F9;
+}
+
+html.light-theme #audit-app .sidebar,
+body.light-theme #audit-app .sidebar,
+body.theme-cleanroom #audit-app .sidebar {
+    background: rgba(255, 255, 255, 0.78);
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 4px 0 28px rgba(15, 23, 42, 0.05);
+}
+
+html.light-theme #audit-app .topbar,
+body.light-theme #audit-app .topbar,
+body.theme-cleanroom #audit-app .topbar {
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html.light-theme #audit-app .kpi-card,
+body.light-theme #audit-app .kpi-card,
+body.theme-cleanroom #audit-app .kpi-card,
+html.light-theme #audit-app .audit-card,
+body.light-theme #audit-app .audit-card,
+body.theme-cleanroom #audit-app .audit-card,
+html.light-theme #audit-app .panel,
+body.light-theme #audit-app .panel,
+body.theme-cleanroom #audit-app .panel {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+    color: #0F172A;
+}
+
+html.light-theme #audit-app .kpi-card:hover,
+body.light-theme #audit-app .kpi-card:hover,
+html.light-theme #audit-app .audit-card:hover,
+body.light-theme #audit-app .audit-card:hover {
+    border-color: rgba(0, 113, 227, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 113, 227, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html.light-theme #audit-app .kpi-val,
+body.light-theme #audit-app .kpi-val,
+html.light-theme #audit-app .card-title,
+body.light-theme #audit-app .card-title {
+    color: #0F172A;
+}
+
+html.light-theme #audit-app .kpi-lbl,
+body.light-theme #audit-app .kpi-lbl,
+html.light-theme #audit-app .card-subtitle,
+body.light-theme #audit-app .card-subtitle {
+    color: #475569;
+}
+
+html.light-theme #audit-app .nav-item.active,
+body.light-theme #audit-app .nav-item.active {
+    background: rgba(0, 113, 227, 0.1);
+    border-color: rgba(0, 113, 227, 0.35);
+    color: #0071E3;
+}

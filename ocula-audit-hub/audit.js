@@ -1767,9 +1767,14 @@ const OCULA_AUDIT = {
     initAnalyticsCharts() {
         if (typeof Chart === 'undefined') return;
 
-        const isLight = this.currentTheme === 'cleanroom' || this.currentTheme === 'light';
+        const isLight = document.body.classList.contains('light-theme') ||
+            document.body.classList.contains('theme-cleanroom') ||
+            this.currentTheme === 'cleanroom' ||
+            this.currentTheme === 'light' ||
+            this.currentTheme === 'white';
         const textColor = isLight ? '#0F172A' : '#F0F6FC';
-        const gridColor = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)';
+        const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+        Chart.defaults.color = textColor;
 
         // 1. Hourly Access Velocity Bar Chart (Calculated from true this.events timestamps)
         const ctxTimeline = document.getElementById('chart-access-timeline');

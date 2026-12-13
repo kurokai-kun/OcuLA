@@ -179,3 +179,25 @@ body.light-theme #app .node-card:hover {
 #app .screen-view.active {
     animation: oculaV2FadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Light Mode Readability Fixes for Incident Tags & Badges */
+html.light-theme #app .dash-incident-type-tag,
+body.light-theme #app .dash-incident-type-tag {
+    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    color: #0F172A;
+}
+
+html.light-theme #app .source-badge-pill,
+body.light-theme #app .source-badge-pill {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #334155;
+}
+
+html.light-theme #app .source-badge-pill.satellite,
+body.light-theme #app .source-badge-pill.satellite {
+    background: rgba(0, 113, 227, 0.1);
+    border-color: rgba(0, 113, 227, 0.28);
+    color: #0071E3;
+}
