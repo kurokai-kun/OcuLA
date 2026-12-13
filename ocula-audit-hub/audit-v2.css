@@ -1,0 +1,89 @@
+/* =========================================================================
+   OCULA Audit Hub V2 — Frosted Glassmorphic & Kinetic Admin UI Layer
+   Inspired by Admin Dashboard UI V2 (Glass Cards, Hover Lift, Tabular KPIs)
+   ========================================================================= */
+
+@keyframes auditV2FadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#audit-app {
+    background:
+        radial-gradient(circle at 18% 12%, rgba(41, 151, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 55% 88%, rgba(48, 209, 88, 0.08) 0%, transparent 40%),
+        #04070E;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#audit-app .sidebar {
+    background: rgba(9, 14, 26, 0.74);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+#audit-app .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+#audit-app .nav-item {
+    border-radius: 13px;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#audit-app .nav-item:hover {
+    transform: translateX(3px);
+}
+
+#audit-app .topbar {
+    background: rgba(8, 12, 22, 0.72);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* V2 Glass Cards + Framer-Motion-Style Hover Lift (whileHover y: -5px) */
+#audit-app .kpi-card,
+#audit-app .audit-card,
+#audit-app .panel {
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+#audit-app .kpi-card:hover,
+#audit-app .audit-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 240, 255, 0.38);
+    box-shadow: 0 20px 48px rgba(0, 240, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#audit-app .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+#audit-app .kpi-trend {
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 999px;
+}
+
+#audit-app .screen-view.active {
+    animation: auditV2FadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

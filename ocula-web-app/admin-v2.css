@@ -1,0 +1,181 @@
+/* =========================================================================
+   OCULA Admin Dashboard V2 — Frosted Glassmorphic & Kinetic UI Layer
+   Inspired by Admin Dashboard UI V2 (Glass Cards, Hover Lift, Clean White & Obsidian)
+   ========================================================================= */
+
+@keyframes oculaV2FadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Atmospheric Backdrop for Frosted Glass Depth */
+#app {
+    background:
+        radial-gradient(circle at 18% 12%, rgba(41, 151, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 60% 88%, rgba(48, 209, 88, 0.08) 0%, transparent 40%),
+        #04070E;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html.light-theme #app,
+body.light-theme #app {
+    background:
+        radial-gradient(circle at 16% 12%, rgba(0, 113, 227, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.07) 0%, transparent 42%),
+        #EEF3F9;
+}
+
+/* Frosted Sidebar */
+#app .sidebar {
+    background: rgba(9, 14, 26, 0.74);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+html.light-theme #app .sidebar,
+body.light-theme #app .sidebar {
+    background: rgba(255, 255, 255, 0.76);
+    border-right: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 4px 0 28px rgba(15, 23, 42, 0.05);
+}
+
+#app .brand-info h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+#app .nav-item {
+    border-radius: 13px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#app .nav-item:hover {
+    transform: translateX(3px);
+}
+
+/* Frosted Topbar */
+#app .topbar {
+    background: rgba(8, 12, 22, 0.72);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light-theme #app .topbar,
+body.light-theme #app .topbar {
+    background: rgba(255, 255, 255, 0.76);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+#app .topbar-dashboard-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* V2 Glass Cards + Framer-Motion-Style Hover Lift (whileHover y: -5px) */
+#app .glass-card,
+#app .dash-metric-card,
+#app .stat-hero-card,
+#app .risk-hero-card,
+#app .card,
+#app .kpi-card,
+#app .node-card {
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+#app .alert-card {
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+#app .glass-card:hover,
+#app .dash-metric-card:hover,
+#app .stat-hero-card:hover,
+#app .risk-hero-card:hover,
+#app .kpi-card:hover,
+#app .node-card:hover,
+#app .alert-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 240, 255, 0.38);
+    box-shadow: 0 20px 48px rgba(0, 240, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Clean White Theme Glass Cards */
+html.light-theme #app .glass-card,
+body.light-theme #app .glass-card,
+html.light-theme #app .dash-metric-card,
+body.light-theme #app .dash-metric-card,
+html.light-theme #app .stat-hero-card,
+body.light-theme #app .stat-hero-card,
+html.light-theme #app .risk-hero-card,
+body.light-theme #app .risk-hero-card,
+html.light-theme #app .card,
+body.light-theme #app .card,
+html.light-theme #app .kpi-card,
+body.light-theme #app .kpi-card,
+html.light-theme #app .node-card,
+body.light-theme #app .node-card {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html.light-theme #app .alert-card,
+body.light-theme #app .alert-card {
+    background: rgba(255, 255, 255, 0.82);
+    border-top: 1px solid rgba(255, 255, 255, 0.92);
+    border-right: 1px solid rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html.light-theme #app .glass-card:hover,
+body.light-theme #app .glass-card:hover,
+html.light-theme #app .dash-metric-card:hover,
+body.light-theme #app .dash-metric-card:hover,
+html.light-theme #app .kpi-card:hover,
+body.light-theme #app .kpi-card:hover,
+html.light-theme #app .node-card:hover,
+body.light-theme #app .node-card:hover {
+    border-color: rgba(0, 113, 227, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 113, 227, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Tabular Numbers & Crisp V2 Badges */
+#app .metric-val-large,
+#app .stat-big-value,
+#app .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+#app .screen-view.active {
+    animation: oculaV2FadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
