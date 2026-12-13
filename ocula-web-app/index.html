@@ -1287,12 +1287,86 @@
                         </div>
                     </div>
 
+                    <!-- Planner-Inspired Network Readiness & 7-Day Telemetry Ring Strip -->
+                    <div class="glass-card ocula-readiness-panel">
+                        <div class="readiness-header-row">
+                            <div class="readiness-title-wrap">
+                                <div>
+                                    <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 2px;">Command Network Readiness</h4>
+                                    <p style="font-size: 11.5px; color: var(--text-muted);">Daily mesh uptime &amp; early-warning posture</p>
+                                </div>
+                                <span class="readiness-score-badge"><i class="fas fa-circle-check"></i> 94% OPTIMAL</span>
+                            </div>
+
+                            <div class="readiness-rings-row" aria-label="7-Day Telemetry Readiness Rings">
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="7"></circle></svg><span class="day-ring-lbl">MON</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="3"></circle></svg><span class="day-ring-lbl">TUE</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="10"></circle></svg><span class="day-ring-lbl">WED</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="0"></circle></svg><span class="day-ring-lbl">THU</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="5"></circle></svg><span class="day-ring-lbl">FRI</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="12"></circle></svg><span class="day-ring-lbl">SAT</span></div>
+                                <div class="day-ring-item"><svg class="day-ring-svg" viewBox="0 0 36 36"><circle class="day-ring-bg" cx="18" cy="18" r="14"></circle><circle class="day-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="88" stroke-dashoffset="5"></circle></svg><span class="day-ring-lbl">SUN</span></div>
+                            </div>
+                        </div>
+
+                        <div class="readiness-cards-grid">
+                            <div class="readiness-sub-card">
+                                <div class="readiness-sub-top">
+                                    <span><i class="fas fa-microchip" style="color:#00F0FF;margin-right:6px;"></i>Sensor Mesh Uptime</span>
+                                    <span class="readiness-sub-pct" style="color:#00F0FF;">94%</span>
+                                </div>
+                                <div class="readiness-bar-track"><div class="readiness-bar-fill" style="width:94%;background:linear-gradient(90deg,#2997FF,#00F0FF);"></div></div>
+                            </div>
+                            <div class="readiness-sub-card">
+                                <div class="readiness-sub-top">
+                                    <span><i class="fas fa-satellite" style="color:#30D158;margin-right:6px;"></i>Satellite Pass Sync</span>
+                                    <span class="readiness-sub-pct" style="color:#30D158;">100%</span>
+                                </div>
+                                <div class="readiness-bar-track"><div class="readiness-bar-fill" style="width:100%;background:linear-gradient(90deg,#10B981,#30D158);"></div></div>
+                            </div>
+                            <div class="readiness-sub-card">
+                                <div class="readiness-sub-top">
+                                    <span><i class="fas fa-bell" style="color:#F59E0B;margin-right:6px;"></i>Alert Dispatch Readiness</span>
+                                    <span class="readiness-sub-pct" style="color:#F59E0B;">88%</span>
+                                </div>
+                                <div class="readiness-bar-track"><div class="readiness-bar-fill" style="width:88%;background:linear-gradient(90deg,#F59E0B,#FBBF24);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 7-Day Environmental Trends Chart -->
                     <div class="glass-card" style="margin-top: 20px; margin-bottom: 20px;">
                         <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">7-Day Environmental & Hazard Trends</h4>
                         <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 14px;">Average AQI, PM2.5, temperature & humidity over the past week</p>
                         <div style="height: 240px; position: relative;">
                             <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Planner-Inspired Operator Response Checklist & Quick Field Log -->
+                    <div class="operator-workspace-grid">
+                        <div class="glass-card">
+                            <div class="workspace-card-head">
+                                <h4><i class="fas fa-list-check" style="color:var(--primary-cyan);"></i> Operator Response Checklist</h4>
+                                <span class="checklist-progress-pill" id="checklist-progress-pill">2/4 DONE</span>
+                            </div>
+                            <div class="operator-checklist" id="operator-checklist-list"></div>
+                            <div class="checklist-add-row">
+                                <input type="text" id="checklist-add-input" class="workspace-input" placeholder="Quick add protocol task...">
+                                <button type="button" id="checklist-add-btn" class="workspace-btn">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="workspace-card-head">
+                                <h4><i class="fas fa-book-open" style="color:#F59E0B;"></i> Quick Field Log</h4>
+                                <span class="checklist-progress-pill" style="background:rgba(245,158,11,0.14);color:#F59E0B;">COMMANDER NOTES</span>
+                            </div>
+                            <textarea id="field-log-textarea" class="field-log-textarea" placeholder="Record field sensor observations, calibration offsets, or regional advisory notes..."></textarea>
+                            <div class="field-log-meta">
+                                <span id="field-log-saved-time">Auto-saved locally</span>
+                                <button type="button" id="field-log-save-btn" class="workspace-btn">Save Log</button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -1811,6 +1885,7 @@
     <script src="globe.js?v=5.2"></script>
     <script src="assistant.js?v=5.0"></script>
     <script src="app.js?v=7.7"></script>
+    <script src="planner-widgets.js?v=1.0"></script>
 </body>
 </html>
 
